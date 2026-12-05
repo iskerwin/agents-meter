@@ -1,12 +1,16 @@
 [project]
 name = "agents-meter"
-version = "0.2.0"
-description = "Quota, token usage, cost and running sessions of Claude Code, Codex and Grok, read from this machine"
+version = "0.3.0"
+description = "Quota, token usage, cost and running sessions of Claude Code, Codex and Grok, read from this machine; with a macOS menu bar app and a Rex side panel"
 readme = "README.md"
 license = "MIT"
 license-files = ["LICENSE"]
 requires-python = ">=3.11"
 dependencies = []
+
+[project.scripts]
+agents-usage = "agents_usage.cli:main"
+rex-agents = "rex_agents.cli:main"
 
 [dependency-groups]
 dev = ["pytest>=8"]
@@ -17,6 +21,8 @@ build-backend = "uv_build"
 
 [tool.uv.build-backend]
 module-root = ""
+module-name = ["agents_meter", "agents_usage", "rex_agents"]
 
 [tool.pytest.ini_options]
 testpaths = ["tests"]
+addopts = ["--import-mode=importlib"]

@@ -5,7 +5,7 @@
 --
 -- Load it from Rex's config (~/.config/rex/init.lua):
 --
---   dofile("/path/to/rex-agents/rex/init.lua").setup()
+--   dofile("/path/to/agents-meter/rex/init.lua").setup()
 --
 -- `setup` takes `bin`, the command as a list (default `{ "rex-agents" }`),
 -- `width`, the pane's share of the tab's width (default 1/3; 1/4 for less),

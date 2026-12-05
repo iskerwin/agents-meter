@@ -1,25 +1,25 @@
 # rex-agents
 
-[English](README.md) | 简体中文
+[English](rex-agents.md) | 简体中文
 
 [Rex](https://www.superlogical.com/rex) 终端的侧边面板：Claude Code、Codex 和 Grok 还剩多少额度、什么时候重置，当前标签页里 Claude Code 会话的 advisor，今天和本月的费用，以及正在运行的 agent。它沿任意标签页的右边缘打开，旁边跑什么 agent 都行，不跑也行。
 
-<img src="img/panel.png" width="360" alt="Agents 面板：Claude、Codex、Grok 的额度，advisor 统计，费用和任务">
+<img src="../img/panel.png" width="360" alt="Agents 面板：Claude、Codex、Grok 的额度，advisor 统计，费用和任务">
 
-需要 Python 3.11 或更高版本和 [uv](https://docs.astral.sh/uv/)。数据来自 [agents-meter](https://github.com/iskerwin/agents-meter)，一个只用标准库的库，`uv` 会一起安装。
+需要 Python 3.11 或更高版本和 [uv](https://docs.astral.sh/uv/)。数据来自 [agents-meter](../README.md)，一个只用标准库的库，`uv` 会一起安装。
 
 ## 安装
 
 ```bash
-git clone https://github.com/iskerwin/rex-agents ~/Developer/rex-agents
-cd ~/Developer/rex-agents
+git clone https://github.com/iskerwin/agents-meter ~/Developer/agents-meter
+cd ~/Developer/agents-meter
 uv tool install .            # 改了代码之后：uv tool install --force --reinstall .
 ```
 
 然后在 Rex 的配置 `~/.config/rex/init.lua` 中加载插件，`bin` 填 `uv tool install` 装到 PATH 上的命令的绝对路径（`which rex-agents`）：
 
 ```lua
-dofile("/Users/you/Developer/rex-agents/rex/init.lua").setup({ bin = { "/Users/you/.local/bin/rex-agents" } })
+dofile("/Users/you/Developer/agents-meter/rex/init.lua").setup({ bin = { "/Users/you/.local/bin/rex-agents" } })
 ```
 
 运行 `rex config reload`。按 Shift+Cmd+U，或在命令面板中选“Toggle Agents Panel”，在当前标签页打开或关闭面板。`setup` 还接受：
@@ -44,11 +44,11 @@ dofile("/Users/you/Developer/rex-agents/rex/init.lua").setup({ bin = { "/Users/y
 
 额度窗口降到 10% 及以下、以及用完的窗口重置时，面板会请 Rex 发系统通知（OSC 777，需开启 Rex 的 Terminal Notifications 设置）。各面板共享已通知的记录，每次变化只通知一次，打开面板本身不会通知。
 
-**费用是估算，不是账单。** 日志中的 token 按[公开 API 价格](https://github.com/iskerwin/agents-meter/blob/main/agents_meter/pricing.py)计价，订阅并不按这种方式付费。没有公开价格的模型（例如 `grok-4.7-build`）不计入，长上下文和 fast mode 的加价也不计入，所以会比实际 API 费用略低。
+**费用是估算，不是账单。** 日志中的 token 按[公开 API 价格](../agents_meter/pricing.py)计价，订阅并不按这种方式付费。没有公开价格的模型（例如 `grok-4.7-build`）不计入，长上下文和 fast mode 的加价也不计入，所以会比实际 API 费用略低。
 
 ## 数据来源
 
-额度、token、费用和会话由 [agents-meter](https://github.com/iskerwin/agents-meter/blob/main/README.zh-CN.md#数据来源) 读取：读哪些日志和接口、读哪些 token 以及发往哪里，以及它的规则。Claude 的额度来自实时用量接口，使用 Claude Code 保存的 token（macOS 钥匙串可能会询问一次）。
+额度、token、费用和会话由 [agents-meter](../README.zh-CN.md#数据来源) 读取：读哪些日志和接口、读哪些 token 以及发往哪里，以及它的规则。Claude 的额度来自实时用量接口，使用 Claude Code 保存的 token（macOS 钥匙串可能会询问一次）。
 
 标签页里运行着哪些 agent，按 Rex 报告的每个窗格前台程序名判断。Advisor 框读取当前标签页里每个 Claude Code 会话的日志，会话通过 Rex 和 `~/.claude/sessions/<pid>.json` 找到：只读 advisor 调用、模型名、工具名以及工具是否失败，从不读取对话内容。失败结果的前 80 个字符只在内存中比较，用来判断是否为同一错误。
 
@@ -66,4 +66,4 @@ Advisor 的时机划分沿用 [advisor-live](https://github.com/iskerwin/advisor
 
 ## 许可证
 
-[MIT](LICENSE)
+[MIT](../LICENSE)

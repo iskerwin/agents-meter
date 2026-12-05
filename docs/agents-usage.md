@@ -1,10 +1,10 @@
 # agents-usage
 
-English | [简体中文](README.zh-CN.md)
+English | [简体中文](agents-usage.zh-CN.md)
 
 How much quota Claude Code, Codex and Grok have left, and when it resets, in the macOS menu bar.
 
-The app runs the `agents-usage` command, which reads the data through [agents-meter](https://github.com/iskerwin/agents-meter), a public library that uses the Python standard library only.
+The app runs the `agents-usage` command, which reads the data through [agents-meter](../README.md), a public library that uses the Python standard library only.
 
 ## The menu bar app
 
@@ -22,13 +22,13 @@ macos/test.sh
 
 The app refreshes every 5 minutes, every 15 seconds while its panel is open, and on wake. It runs with `--claude-live`, because only the usage endpoint gives per-model weekly quotas such as Fable's: an account that has one gets an extra row under Claude Code. At launch it shows the last data, held to the same freshness rules, until the quotas refresh in the background. That data is kept in `~/.cache/agents-meter/snapshot.json` (mode 0600), which holds account emails and project paths.
 
-**Cost is an estimate, not a bill.** Tokens from the logs are priced at [public API rates](https://github.com/iskerwin/agents-meter/blob/main/agents_meter/pricing.py); subscriptions don't pay that way. Models without a public price (such as `grok-4.7-build`) aren't counted; hover over the cost to see them. Long-context and fast-mode surcharges aren't counted either, so it runs a little under real API cost.
+**Cost is an estimate, not a bill.** Tokens from the logs are priced at [public API rates](../agents_meter/pricing.py); subscriptions don't pay that way. Models without a public price (such as `grok-4.7-build`) aren't counted; hover over the cost to see them. Long-context and fast-mode surcharges aren't counted either, so it runs a little under real API cost.
 
 Running tasks are the agent processes in terminals. Claude Code's state is its own record; Codex and Grok count as running while their session file was written in the last 2 minutes. A task's title is the short session title the agent wrote, shown only on this machine.
 
 ## Where the data comes from
 
-Which logs and endpoints are read, the freshness rules, and the rate limits and 429 backoff are described in [agents-meter](https://github.com/iskerwin/agents-meter#where-the-data-comes-from). Every process on the machine that uses agents-meter, such as [rex-agents](https://github.com/iskerwin/rex-agents) alongside the app, shares Claude's and Grok's rate limits: one query a minute between them all.
+Which logs and endpoints are read, the freshness rules, and the rate limits and 429 backoff are described in [agents-meter](../README.md#where-the-data-comes-from). Every process on the machine that uses agents-meter, such as [rex-agents](rex-agents.md) alongside the app, shares Claude's and Grok's rate limits: one query a minute between them all.
 
 ## Claude Code's quota
 
@@ -54,4 +54,4 @@ The menu bar's interface and behavior draw on [ai-usage-menubar](https://github.
 
 ## License
 
-[MIT](LICENSE)
+[MIT](../LICENSE)

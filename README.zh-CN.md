@@ -2,7 +2,14 @@
 
 [English](README.md) | 简体中文
 
-一个 Python 库，在本机读取 Claude Code、Codex 和 Grok 还剩多少、用了多少：额度窗口及其重置时间、token 用量及估算费用，以及正在运行的会话。只依赖标准库。[agents-usage](https://github.com/iskerwin/agents-usage)（macOS 菜单栏 App）和 [rex-agents](https://github.com/iskerwin/rex-agents)（Rex 侧边面板）的数据都来自它。
+一个 Python 库，在本机读取 Claude Code、Codex 和 Grok 还剩多少、用了多少：额度窗口及其重置时间、token 用量及估算费用，以及正在运行的会话。只依赖标准库。本仓库也包含基于它的两个工具：
+
+| | |
+|---|---|
+| [agents-usage](docs/agents-usage.zh-CN.md) | macOS 菜单栏 App（`macos/`）和它调用的 `agents-usage` 命令 |
+| [rex-agents](docs/rex-agents.zh-CN.md) | Rex 侧边面板（`rex/init.lua`）和 `rex-agents` 命令 |
+
+安装这个库会同时装上这两个命令，不增加任何依赖。
 
 ```bash
 uv add git+https://github.com/iskerwin/agents-meter

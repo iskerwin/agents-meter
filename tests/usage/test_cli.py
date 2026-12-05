@@ -98,3 +98,22 @@ def run_cli(tmp_path, *args):
 def test_json_parses_and_bare_runs_ask_for_it(tmp_path):
     assert json.loads(run_cli(tmp_path, "--json").stdout)["version"]
     assert run_cli(tmp_path).returncode == 2
+
+
+def test_first_answer_is_not_raced_by_the_refresh(monkeypatch, capsys):
+    # current() gives a started refresh time to finish first; the answer must
+    # still come from what was known before the refresh began.
+    refreshed = threading.Event()
+
+    class Quota(FakeQuota):
+        def get(self, force: bool = False) -> None:
+            super().get(force)
+            refreshed.set()
+
+    class Panel(FakePanel):
+        def current(self, refreshing: bool) -> dict | None:
+            refreshed.wait(0.2)
+            return super().current(refreshing)
+
+    panel = Panel(Quota(known=False), saved={"restored": True})
+    assert run_serve(panel, monkeypatch, capsys, "get\n") == [{"restored": True}, {"refreshing": False}]

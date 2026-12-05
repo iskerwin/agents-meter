@@ -2,7 +2,14 @@
 
 English | [简体中文](README.zh-CN.md)
 
-A Python library that reads, from this machine, what Claude Code, Codex and Grok have left and have used: quota windows and their resets, tokens and their estimated cost, and the sessions running. Standard library only. It is what [agents-usage](https://github.com/iskerwin/agents-usage) (a macOS menu bar app) and [rex-agents](https://github.com/iskerwin/rex-agents) (a Rex side panel) draw from.
+A Python library that reads, from this machine, what Claude Code, Codex and Grok have left and have used: quota windows and their resets, tokens and their estimated cost, and the sessions running. Standard library only. This repository also holds the two tools built on it:
+
+| | |
+|---|---|
+| [agents-usage](docs/agents-usage.md) | The macOS menu bar app (`macos/`) and the `agents-usage` command it runs |
+| [rex-agents](docs/rex-agents.md) | The Rex side panel (`rex/init.lua`) and the `rex-agents` command |
+
+Installing the library also installs both commands; they add no dependencies.
 
 ```bash
 uv add git+https://github.com/iskerwin/agents-meter

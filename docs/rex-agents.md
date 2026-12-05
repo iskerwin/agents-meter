@@ -1,25 +1,25 @@
 # rex-agents
 
-English | [简体中文](README.zh-CN.md)
+English | [简体中文](rex-agents.zh-CN.md)
 
 A side panel for the [Rex](https://www.superlogical.com/rex) terminal: how much quota Claude Code, Codex and Grok have left and when it resets, the advisor of the Claude Code sessions in the tab, today's and this month's cost, and the agents running. It opens down the right edge of any tab, beside any agent or none.
 
-<img src="img/panel.png" width="360" alt="The Agents panel: Claude, Codex and Grok quotas, advisor moments, cost and tasks">
+<img src="../img/panel.png" width="360" alt="The Agents panel: Claude, Codex and Grok quotas, advisor moments, cost and tasks">
 
-It needs Python 3.11 or later and [uv](https://docs.astral.sh/uv/). The data comes from [agents-meter](https://github.com/iskerwin/agents-meter), a standard-library-only library `uv` installs with it.
+It needs Python 3.11 or later and [uv](https://docs.astral.sh/uv/). The data comes from [agents-meter](../README.md), a standard-library-only library `uv` installs with it.
 
 ## Install
 
 ```bash
-git clone https://github.com/iskerwin/rex-agents ~/Developer/rex-agents
-cd ~/Developer/rex-agents
+git clone https://github.com/iskerwin/agents-meter ~/Developer/agents-meter
+cd ~/Developer/agents-meter
 uv tool install .            # after a code change: uv tool install --force --reinstall .
 ```
 
 Then load the plugin from Rex's config, `~/.config/rex/init.lua`, with the absolute path of the command `uv tool install` put on your PATH (`which rex-agents`):
 
 ```lua
-dofile("/Users/you/Developer/rex-agents/rex/init.lua").setup({ bin = { "/Users/you/.local/bin/rex-agents" } })
+dofile("/Users/you/Developer/agents-meter/rex/init.lua").setup({ bin = { "/Users/you/.local/bin/rex-agents" } })
 ```
 
 Run `rex config reload`. Shift+Cmd+U, or "Toggle Agents Panel" in the command palette, opens or closes the panel in the current tab. `setup` also takes:
@@ -44,11 +44,11 @@ A shorter panel drops the cost chart first, then the trends, then folds to one l
 
 When a quota window falls to 10% or less, and when a spent one resets, the panel asks Rex for a system notification (OSC 777; Rex's Terminal Notifications setting must be on). The panels share what they have told, so each change is told once, and opening a panel tells nothing.
 
-**Cost is an estimate, not a bill.** Tokens from the logs are priced at [public API rates](https://github.com/iskerwin/agents-meter/blob/main/agents_meter/pricing.py); subscriptions don't pay that way. Models without a public price (such as `grok-4.7-build`) aren't counted, nor are long-context and fast-mode surcharges, so it runs a little under real API cost.
+**Cost is an estimate, not a bill.** Tokens from the logs are priced at [public API rates](../agents_meter/pricing.py); subscriptions don't pay that way. Models without a public price (such as `grok-4.7-build`) aren't counted, nor are long-context and fast-mode surcharges, so it runs a little under real API cost.
 
 ## Where the data comes from
 
-The quotas, tokens, cost and sessions are read by [agents-meter](https://github.com/iskerwin/agents-meter#where-the-data-comes-from): which logs and endpoints, which tokens it reads and where they go, and its rules. Claude's quota comes from the live usage endpoint, with Claude Code's stored token (the macOS keychain may ask once).
+The quotas, tokens, cost and sessions are read by [agents-meter](../README.md#where-the-data-comes-from): which logs and endpoints, which tokens it reads and where they go, and its rules. Claude's quota comes from the live usage endpoint, with Claude Code's stored token (the macOS keychain may ask once).
 
 Which agents run in the tab is told by the name of the program in front of each pane, as Rex reports it. The advisor box reads the log of each Claude Code session in the tab, found through Rex and `~/.claude/sessions/<pid>.json`: advisor calls, model names, tool names and whether a tool failed, never what was said. A failed result's first 80 characters are compared, in memory only, to tell the same error twice.
 
@@ -66,4 +66,4 @@ The advisor moments follow [advisor-live](https://github.com/iskerwin/advisor-li
 
 ## License
 
-[MIT](LICENSE)
+[MIT](../LICENSE)

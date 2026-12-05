@@ -76,13 +76,16 @@ def serve(panel: Snapshots) -> int:
     for line in sys.stdin:
         force = line.strip() == "force"
         with lock:
-            if (force or panel.quota.due()) and not refreshing:
-                refreshing = True
-                threading.Thread(target=refresh, args=(force,), daemon=True).start()
+            start = (force or panel.quota.due()) and not refreshing
+            refreshing = refreshing or start
+            # Answer before the refresh starts: it changes what is known, so it
+            # would otherwise race this answer.
             payload = send(lambda: panel.current(refreshing))
             if payload is None and not restored_sent:
                 restored_sent = True
                 send(panel.restored)
+            if start:
+                threading.Thread(target=refresh, args=(force,), daemon=True).start()
     return 0
 
 

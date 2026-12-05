@@ -11,7 +11,7 @@ from pathlib import Path
 
 import agents_meter.quota
 
-LOCALIZATION = Path(__file__).parents[1] / "macos/Sources/AgentsUsageKit/Localization.swift"
+LOCALIZATION = Path(__file__).parents[2] / "macos/Sources/AgentsUsageKit/Localization.swift"
 CJK = re.compile(r"[　-〿一-鿿＀-￯]")
 # Window labels: the app builds its own from `seconds` and `model`.
 NOT_NOTES = {"window_label"}

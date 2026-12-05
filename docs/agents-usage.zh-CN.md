@@ -1,10 +1,10 @@
 # agents-usage
 
-[English](README.md) | 简体中文
+[English](agents-usage.md) | 简体中文
 
 在 macOS 菜单栏查看 Claude Code、Codex 和 Grok 还剩多少额度、什么时候重置。
 
-App 运行 `agents-usage` 命令，后者通过 [agents-meter](https://github.com/iskerwin/agents-meter) 读取数据；agents-meter 是一个公开的库，只用 Python 标准库。
+App 运行 `agents-usage` 命令，后者通过 [agents-meter](../README.md) 读取数据；agents-meter 是一个公开的库，只用 Python 标准库。
 
 ## 菜单栏 App
 
@@ -22,13 +22,13 @@ macos/test.sh
 
 App 每 5 分钟刷新一次，面板打开时每 15 秒刷新一次，唤醒时也会刷新。它带 `--claude-live` 运行，因为只有用量接口能给出按模型区分的每周额度，例如 Fable 的：有这项额度的账号会在 Claude Code 下多一行。启动时先按同样的新鲜度规则显示上次的数据，额度在后台刷新。这些数据保存在 `~/.cache/agents-meter/snapshot.json`（权限 0600），其中包含账号邮箱和项目路径。
 
-**费用是估算，不是账单。** 日志中的 token 按[公开 API 价格](https://github.com/iskerwin/agents-meter/blob/main/agents_meter/pricing.py)计价，订阅并不按这种方式付费。没有公开价格的模型（例如 `grok-4.7-build`）不计入，悬停在费用上可以看到它们。长上下文和 fast mode 的加价也不计入，所以会比实际 API 费用略低。
+**费用是估算，不是账单。** 日志中的 token 按[公开 API 价格](../agents_meter/pricing.py)计价，订阅并不按这种方式付费。没有公开价格的模型（例如 `grok-4.7-build`）不计入，悬停在费用上可以看到它们。长上下文和 fast mode 的加价也不计入，所以会比实际 API 费用略低。
 
 正在运行的任务是终端里的 agent 进程。Claude Code 的状态来自它自己的记录；Codex 和 Grok 在会话文件最近 2 分钟内有写入时算作运行中。任务标题是 agent 写下的简短会话标题，只在本机显示。
 
 ## 数据来源
 
-读取哪些日志和接口、新鲜度规则、限流和 429 退避，见 [agents-meter](https://github.com/iskerwin/agents-meter/blob/main/README.zh-CN.md#数据来源)。本机所有使用 agents-meter 的进程，例如与 App 同时运行的 [rex-agents](https://github.com/iskerwin/rex-agents)，共享 Claude 和 Grok 的限流：加起来每分钟只查询一次。
+读取哪些日志和接口、新鲜度规则、限流和 429 退避，见 [agents-meter](../README.zh-CN.md#数据来源)。本机所有使用 agents-meter 的进程，例如与 App 同时运行的 [rex-agents](rex-agents.zh-CN.md)，共享 Claude 和 Grok 的限流：加起来每分钟只查询一次。
 
 ## Claude Code 的额度
 
@@ -54,4 +54,4 @@ printf '%s' "$input" | agents-usage capture-claude
 
 ## 许可证
 
-[MIT](LICENSE)
+[MIT](../LICENSE)
