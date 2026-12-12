@@ -1,0 +1,11 @@
+# 这里能做的事：can 读它（cf 的 Tools、Skills 标签和搜索）。字段见 can -h
+
+internal = ["rex-agents"]  # Rex 的 Agents 面板调用
+
+[[task]]
+group = "Agent 环境"
+task = "agent 的额度、用量和任务"
+how = "run"
+run = "agents-usage"
+keywords = ["额度", "quota", "rex-agents"]
+note = "Rex 里的 Agents 面板用 rex-agents"
