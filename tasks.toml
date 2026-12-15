@@ -4,8 +4,8 @@ internal = ["rex-agents"]  # Rex 的 Agents 面板调用
 
 [[task]]
 group = "Agent 环境"
-task = "agent 的额度、用量和任务"
+task = "查看编程助手的配额、用量、费用和运行中的任务"
 how = "run"
-run = "agents-usage"
-keywords = ["额度", "quota", "rex-agents"]
+run = "agents-usage --json"
+keywords = ["agent", "额度", "quota", "rex-agents"]
 note = "Rex 里的 Agents 面板用 rex-agents"

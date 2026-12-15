@@ -117,3 +117,17 @@ def test_first_answer_is_not_raced_by_the_refresh(monkeypatch, capsys):
 
     panel = Panel(Quota(known=False), saved={"restored": True})
     assert run_serve(panel, monkeypatch, capsys, "get\n") == [{"restored": True}, {"refreshing": False}]
+
+
+def test_catalog_task_matches_cli():
+    import shlex
+    import tomllib
+    from pathlib import Path
+
+    from agents_usage.cli import build_parser
+
+    parser = build_parser()
+    catalog = tomllib.loads((Path(__file__).resolve().parents[2] / "tasks.toml").read_text())
+    task = next(t for t in catalog["task"] if shlex.split(t["run"])[0] == parser.prog)
+    assert task["task"] == parser.description
+    assert parser.parse_args(shlex.split(task["run"])[1:]).json

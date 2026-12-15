@@ -15,15 +15,15 @@ from agents_usage import __version__
 
 
 def build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="agents-usage", description="AI coding agent 的额度、用量和任务，给 macOS 菜单栏 app 用")
+    parser = argparse.ArgumentParser(prog="agents-usage", description="查看编程助手的配额、用量、费用和运行中的任务")
     parser.add_argument("command", nargs="?", choices=["capture-claude", "serve"],
-                        help="capture-claude：从 stdin 读取 statusLine JSON 并保存配额快照；"
-                             "serve：常驻进程，stdin 每收到一行就输出 JSON 快照（line 为 force 时强制刷新配额；"
-                             "refreshing 为 true 表示配额刷新完后还会再输出一行）")
-    parser.add_argument("--json", action="store_true", help="输出一次 JSON 快照后退出")
+                        help="capture-claude 从标准输入读取 Claude Code 状态栏 JSON 并保存配额快照。"
+                             "serve 每读入一行就输出一份 JSON 快照，输入 force 可强制刷新配额。"
+                             "若 refreshing 为 true，刷新后会再输出一份快照。")
+    parser.add_argument("--json", action="store_true", help="输出一份 JSON 快照后退出")
     parser.add_argument("--claude-live", action="store_true",
-                        help="读取 Claude Code 的 OAuth token（macOS 上可能弹出钥匙串授权）以查询实时配额")
-    parser.add_argument("--version", action="version", version=__version__)
+                        help="使用 Claude Code 的 OAuth 令牌查询实时配额（macOS 可能提示授权访问钥匙串）")
+    parser.add_argument("--version", action="version", version=__version__, help="显示版本号并退出")
     return parser
 
 

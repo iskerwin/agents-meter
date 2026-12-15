@@ -28,8 +28,8 @@ def wants_color() -> bool:
 
 
 def main() -> int:
-    parser = argparse.ArgumentParser(prog="rex-agents", description="The Agents panel for Rex: quota, advisor, cost and tasks")
-    parser.add_argument("--version", action="version", version=__version__)
+    parser = argparse.ArgumentParser(prog="rex-agents", description="在 Rex 的 Agents 面板中查看编程助手的配额、建议、费用和任务")
+    parser.add_argument("--version", action="version", version=__version__, help="显示版本号并退出")
     parser.parse_args()
     if not sys.stdout.isatty():
         print("rex-agents needs to run in a terminal", file=sys.stderr)
